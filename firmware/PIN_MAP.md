@@ -6,7 +6,7 @@ Proposed map for the first prototype. It must be checked against the selected mo
 
 The Pico 2 W exposes GPIO, UART, I2C and ADC functions through the 40-pin interface. GP26, GP27 and GP28 are ADC-capable. ADC inputs must be kept within the board's 3.3V limits.
 
-Reference: [official Pico 2 W pinout](https://pip-assets.raspberrypi.com/categories/1088-raspberry-pi-pico-2-w/documents/RP-008305-DS-1-pico-2-w-pinout.pdf) and [official datasheet](https://pip-assets.raspberrypi.com/categories/1088-raspberry-pi-2-w/documents/RP-008304-DS-4-pico-2-w-datasheet.pdf).
+Reference: [official Pico 2 W pinout](https://pip-assets.raspberrypi.com/categories/1088-raspberry-pi-pico-2-w/documents/RP-008305-DS-1-pico-2-w-pinout.pdf) and [official datasheet](https://pip-assets.raspberrypi.com/categories/1088-raspberry-pi-pico-2-w/documents/RP-008304-DS-4-pico-2-w-datasheet.pdf).
 
 ## Proposed allocation
 
