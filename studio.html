@@ -1,1 +1,395 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>APEIRON Studio</title><style>*{box-sizing:border-box}body{margin:0;background:#080b10;color:#edf5ff;font:16px system-ui}header,main{padding:24px 6%}header{border-bottom:1px solid #334155;letter-spacing:.2em}a{color:#70d9ff}main{display:grid;grid-template-columns:1fr 1fr;gap:40px}h1{font-size:clamp(36px,6vw,80px);letter-spacing:-.06em}label{display:block;margin:20px 0}select,button{display:block;width:100%;padding:14px;background:#152333;color:white;border:1px solid #476078;border-radius:4px;margin-top:8px}svg{width:100%;max-height:600px;background:radial-gradient(#19394b,transparent 70%)}p{color:#a5afbf;line-height:1.6}@media(max-width:700px){main{grid-template-columns:1fr}}</style><header><a href="index.html">APEIRON</a> / STUDIO</header><main><section><p>CONCEPT CONFIGURATOR / 001</p><h1>Design your machine.</h1><p>Explore a conceptual modular robot. This is a visual configurator, not an engineering validation or a commercial offer.</p><label>Platform<select id="base"><option value="wheels">Wheeled rover</option><option value="tracks">Tracked rover</option></select></label><label>Sensor<select id="sensor"><option value="lidar">LiDAR concept</option><option value="camera">Stereo camera concept</option></select></label><label>Finish<select id="finish"><option value="#93a7ba">Titanium</option><option value="#374151">Obsidian</option><option value="#70d9ff">Glacier</option></select></label><button id="save">Export concept specification</button></section><section><svg viewBox="0 0 400 400" role="img" aria-label="Robot concept preview"><g stroke="#70d9ff" opacity=".3"><ellipse cx="200" cy="320" rx="160" ry="40" fill="none"/><path d="M40 320H360M200 280V360"/></g><g id="wheels" fill="#222b38" stroke="#718096" stroke-width="4"><circle cx="100" cy="290" r="44"/><circle cx="300" cy="290" r="44"/><circle cx="100" cy="290" r="16"/><circle cx="300" cy="290" r="16"/></g><g id="tracks" style="display:none" fill="#222b38" stroke="#718096" stroke-width="4"><rect x="50" y="250" width="300" height="80" rx="40"/><circle cx="95" cy="290" r="25"/><circle cx="305" cy="290" r="25"/></g><path id="shell" d="M65 220L105 170H295L335 220V275H65Z" fill="#93a7ba" stroke="#c6d9e8" stroke-width="2"/><rect x="175" y="125" width="50" height="45" fill="#35465a"/><g id="lidar"><ellipse cx="200" cy="115" rx="45" ry="18" fill="#70d9ff"/><rect x="155" y="92" width="90" height="23" fill="#35465a"/><ellipse cx="200" cy="92" rx="45" ry="18" fill="#93a7ba"/></g><g id="camera" style="display:none"><rect x="145" y="85" width="110" height="45" rx="8" fill="#35465a"/><circle cx="170" cy="107" r="12" fill="#70d9ff"/><circle cx="230" cy="107" r="12" fill="#70d9ff"/></g><text x="200" y="245" text-anchor="middle" fill="#080b10" font-size="16" letter-spacing="5">APEIRON</text></svg><p id="summary" aria-live="polite"></p></section></main><script>const $=id=>document.getElementById(id);function render(){for(const id of ['wheels','tracks'])$(id).style.display=$('base').value===id?'':'none';for(const id of ['lidar','camera'])$(id).style.display=$('sensor').value===id?'':'none';$('shell').setAttribute('fill',$('finish').value);$('summary').textContent=$('base').selectedOptions[0].text+' / '+$('sensor').selectedOptions[0].text+' / '+$('finish').selectedOptions[0].text}document.querySelectorAll('select').forEach(e=>e.addEventListener('change',render));$('save').onclick=()=>{const blob=new Blob([JSON.stringify({platform:$('base').value,sensor:$('sensor').value,finish:$('finish').value,status:'concept only'},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='apeiron-concept.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};render()</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="APEIRON ONE — a modular mobile robotics development platform. Configure a concept platform for research and education.">
+  <meta name="theme-color" content="#080b10">
+  <title>APEIRON ONE — Product Studio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b10;
+      --panel: #101720;
+      --panel-2: #131e2a;
+      --line: #ffffff1f;
+      --text: #edf5ff;
+      --muted: #9eacbd;
+      --accent: #70d9ff;
+      --accent-2: #b7f0ff;
+      --warning: #ffd27a;
+      --ok: #8de7bf;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 6%;
+      background: #080b10ed;
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { letter-spacing: .22em; font-weight: 750; }
+    .header-meta { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 13px; }
+    .badge { border: 1px solid var(--accent); color: var(--accent-2); padding: 4px 8px; border-radius: 999px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    main { max-width: 1280px; margin: 0 auto; padding: 0 6% 80px; }
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; padding: 86px 0 60px; }
+    .kicker { color: var(--accent); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+    h1, h2, h3 { line-height: 1.05; letter-spacing: -.045em; }
+    h1 { max-width: 9ch; margin: 16px 0 22px; font-size: clamp(54px, 8vw, 104px); }
+    h2 { margin: 0 0 14px; font-size: clamp(30px, 4vw, 52px); }
+    h3 { margin: 0 0 8px; font-size: 23px; }
+    p { max-width: 65ch; color: var(--muted); }
+    .hero p { font-size: 19px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    button, .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid #ffffff45;
+      border-radius: 4px;
+      padding: 12px 16px;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+    }
+    button.primary, .button.primary { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 700; }
+    button:hover, .button:hover { border-color: var(--accent); }
+    .hero-art {
+      min-height: 350px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      background: radial-gradient(circle at 50% 50%, #1b4e65 0, #12202c 35%, #0b1017 72%);
+      overflow: hidden;
+    }
+    .hero-art svg { width: 100%; max-height: 420px; }
+    .section { border-top: 1px solid var(--line); padding: 56px 0; }
+    .section-heading { display: flex; justify-content: space-between; gap: 30px; align-items: end; margin-bottom: 26px; }
+    .section-heading p { margin: 0; }
+    .studio-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 24px; }
+    .card h2 { font-size: 31px; }
+    label { display: block; margin: 18px 0; color: var(--muted); font-size: 13px; }
+    select {
+      width: 100%;
+      display: block;
+      margin-top: 8px;
+      padding: 13px 12px;
+      border: 1px solid #476078;
+      border-radius: 4px;
+      background: var(--panel-2);
+      color: var(--text);
+      font: inherit;
+    }
+    .preview { position: relative; min-height: 520px; display: grid; place-items: center; background: radial-gradient(circle at 50% 48%, #19394b, #101720 55%, #0c1118 90%); }
+    .preview svg { width: min(100%, 590px); max-height: 500px; }
+    .config-summary { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
+    .summary-title { color: var(--accent-2); font-weight: 700; margin-bottom: 4px; }
+    .summary-copy { margin: 0; font-size: 14px; }
+    .status { display: inline-flex; align-items: center; gap: 8px; color: var(--ok); font-size: 13px; }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px currentColor; }
+    .notice { margin-top: 18px; padding: 14px; border-left: 2px solid var(--warning); background: #ffd27a0b; color: var(--warning); font-size: 13px; }
+    .spec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .spec { padding: 18px; background: var(--panel); border: 1px solid var(--line); }
+    .spec strong { display: block; margin-top: 5px; font-size: 23px; color: var(--text); }
+    .spec span { color: var(--muted); font-size: 12px; }
+    .roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .roadmap article { padding: 22px; border: 1px solid var(--line); background: #0c1219; }
+    .roadmap .num { color: var(--accent); font-size: 12px; letter-spacing: .12em; }
+    footer { border-top: 1px solid var(--line); padding: 28px 6%; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    @media (max-width: 850px) {
+      .hero, .studio-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 55px; }
+      .hero-art { min-height: 280px; }
+      .spec-grid { grid-template-columns: repeat(2, 1fr); }
+      .roadmap { grid-template-columns: 1fr; }
+      .section-heading { display: block; }
+    }
+    @media (max-width: 500px) {
+      main { padding-left: 5%; padding-right: 5%; }
+      header { padding-left: 5%; padding-right: 5%; }
+      .header-meta .badge { display: none; }
+      .spec-grid { grid-template-columns: 1fr 1fr; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">APEIRON</a>
+    <div class="header-meta"><span class="badge">Product MVP</span><span>APEIRON ONE / Studio</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="kicker">Modular mobile robotics platform</span>
+        <h1>Design your machine.</h1>
+        <p>APEIRON ONE is a configurable development platform for robotics research, education and controlled prototyping. Start with a mission, choose the modules and export a technical concept.</p>
+        <div class="actions">
+          <a class="button primary" href="#configure">Configure APEIRON ONE</a>
+          <a class="button" href="#product">See product logic</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="APEIRON ONE product concept">
+        <svg viewBox="0 0 700 420" role="img" aria-labelledby="hero-title">
+          <title id="hero-title">APEIRON ONE modular rover concept</title>
+          <defs>
+            <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9c9d6"/><stop offset=".45" stop-color="#3d5263"/><stop offset="1" stop-color="#17212b"/></linearGradient>
+            <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b7f0ff"/><stop offset="1" stop-color="#70d9ff"/></linearGradient>
+          </defs>
+          <ellipse cx="350" cy="340" rx="245" ry="35" fill="#70d9ff" opacity=".12"/>
+          <g transform="translate(90 70)">
+            <rect x="28" y="188" width="464" height="70" rx="30" fill="#151d26" stroke="#718096" stroke-width="5"/>
+            <circle cx="92" cy="223" r="31" fill="#0b1017" stroke="#718096" stroke-width="5"/>
+            <circle cx="428" cy="223" r="31" fill="#0b1017" stroke="#718096" stroke-width="5"/>
+            <path d="M56 178 112 102h296l56 76v55H56Z" fill="url(#metal)" stroke="#d7e4ee" stroke-width="3"/>
+            <path d="M130 102h260l-32-53H162Z" fill="#293b4b" stroke="#8195a5" stroke-width="3"/>
+            <rect x="252" y="36" width="56" height="50" rx="8" fill="#344b5c" stroke="#b7f0ff" stroke-width="2"/>
+            <circle cx="280" cy="25" r="21" fill="url(#glow)" opacity=".85"/>
+            <path d="M280 25 392 25M280 25 352-40M280 25 208-40M280 25 168 25M280 25 208 70M280 25 352 70" stroke="#70d9ff" opacity=".35"/>
+            <text x="280" y="171" text-anchor="middle" fill="#081018" font-size="17" font-weight="700" letter-spacing="5">APEIRON</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section id="configure" class="section">
+      <div class="section-heading">
+        <div><span class="kicker">01 / Configure</span><h2>Choose the first mission.</h2></div>
+        <p>Every configuration is a concept estimate for research and education. It is not an engineering validation or a commercial offer.</p>
+      </div>
+
+      <div class="studio-grid">
+        <div class="card">
+          <h2>Platform setup</h2>
+          <p>Build a starting point for the APEIRON ONE platform.</p>
+
+          <label for="mission">Mission
+            <select id="mission">
+              <option value="education">Education / teaching lab</option>
+              <option value="mapping">Indoor mapping research</option>
+              <option value="automation">Controlled automation study</option>
+            </select>
+          </label>
+
+          <label for="base">Mobility base
+            <select id="base">
+              <option value="wheels">Wheeled rover</option>
+              <option value="tracks">Tracked rover</option>
+            </select>
+          </label>
+
+          <label for="sensor">Sensor module
+            <select id="sensor">
+              <option value="lidar">2D LiDAR concept</option>
+              <option value="stereo">Stereo camera concept</option>
+              <option value="imu">IMU + wheel odometry</option>
+            </select>
+          </label>
+
+          <label for="compute">Compute module
+            <select id="compute">
+              <option value="edge">Edge compute node / ROS 2 ready</option>
+              <option value="micro">Microcontroller control node</option>
+            </select>
+          </label>
+
+          <label for="power">Power module
+            <select id="power">
+              <option value="standard">Standard battery module</option>
+              <option value="extended">Extended battery module</option>
+            </select>
+          </label>
+
+          <div class="actions">
+            <button id="export" class="primary" type="button">Export concept specification</button>
+            <button id="copy" type="button">Copy summary</button>
+          </div>
+          <div class="notice">Safety boundary: this MVP describes a low-speed concept platform. No autonomous control, production hardware or safety claim is implied.</div>
+        </div>
+
+        <div class="card preview">
+          <svg viewBox="0 0 600 500" role="img" aria-label="Live APEIRON ONE configuration preview">
+            <defs>
+              <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9c9d6"/><stop offset=".5" stop-color="#516a7b"/><stop offset="1" stop-color="#1b2731"/></linearGradient>
+            </defs>
+            <ellipse cx="300" cy="410" rx="210" ry="32" fill="#70d9ff" opacity=".13"/>
+            <g id="wheels" fill="#121922" stroke="#718096" stroke-width="6">
+              <circle cx="135" cy="350" r="65"/><circle cx="465" cy="350" r="65"/>
+              <circle cx="135" cy="350" r="24" fill="#70d9ff"/><circle cx="465" cy="350" r="24" fill="#70d9ff"/>
+            </g>
+            <g id="tracks" style="display:none" fill="#121922" stroke="#718096" stroke-width="6">
+              <rect x="62" y="294" width="476" height="112" rx="55"/>
+              <circle cx="130" cy="350" r="34" fill="#70d9ff"/><circle cx="470" cy="350" r="34" fill="#70d9ff"/>
+            </g>
+            <path d="M85 285 145 185h310l60 100v74H85Z" fill="url(#shell)" stroke="#d7e4ee" stroke-width="3"/>
+            <path d="M160 185h280l-38-62H198Z" fill="#263d4d" stroke="#8ba1b1" stroke-width="3"/>
+            <g id="lidar">
+              <ellipse cx="300" cy="105" rx="60" ry="22" fill="#70d9ff" opacity=".9"/>
+              <rect x="240" y="76" width="120" height="29" fill="#344b5c"/>
+              <ellipse cx="300" cy="76" rx="60" ry="22" fill="#b9c9d6"/>
+            </g>
+            <g id="stereo" style="display:none">
+              <rect x="226" y="70" width="148" height="62" rx="10" fill="#344b5c" stroke="#8ba1b1" stroke-width="3"/>
+              <circle cx="262" cy="101" r="17" fill="#70d9ff"/><circle cx="338" cy="101" r="17" fill="#70d9ff"/>
+            </g>
+            <g id="imu" style="display:none">
+              <rect x="250" y="67" width="100" height="55" rx="8" fill="#344b5c" stroke="#8ba1b1" stroke-width="3"/>
+              <path d="M275 95h50M300 75v40" stroke="#70d9ff" stroke-width="4"/>
+            </g>
+            <text x="300" y="280" text-anchor="middle" fill="#081018" font-size="21" font-weight="700" letter-spacing="6">APEIRON ONE</text>
+          </svg>
+          <div class="config-summary">
+            <div class="status">Concept configuration ready</div>
+            <div id="summary-title" class="summary-title"></div>
+            <p id="summary-copy" class="summary-copy" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="product" class="section">
+      <div class="section-heading">
+        <div><span class="kicker">02 / Product logic</span><h2>One platform, multiple experiments.</h2></div>
+        <p>The product begins as a controlled, documented base that labs can configure instead of rebuilding from zero.</p>
+      </div>
+      <div class="spec-grid">
+        <div class="spec"><span>Estimated mass</span><strong id="mass">4.8 kg</strong><span>concept estimate</span></div>
+        <div class="spec"><span>Estimated runtime</span><strong id="runtime">4.5 h</strong><span>standard conditions</span></div>
+        <div class="spec"><span>Payload capacity</span><strong id="payload">2.0 kg</strong><span>concept estimate</span></div>
+        <div class="spec"><span>Software interface</span><strong id="interface">ROS 2</strong><span>planned interface</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div><span class="kicker">03 / Build path</span><h2>From concept to evidence.</h2></div>
+      </div>
+      <div class="roadmap">
+        <article><span class="num">01 / NOW</span><h3>Configure</h3><p>Define a mission, modules and a repeatable platform configuration.</p></article>
+        <article><span class="num">02 / NEXT</span><h3>Prototype</h3><p>Build a low-speed controlled prototype and document the test results.</p></article>
+        <article><span class="num">03 / LATER</span><h3>Pilot</h3><p>Validate the platform with research and education partners before production.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>APEIRON ONE — Engineering the Infinite.</span>
+    <span>Concept product MVP / v0.1</span>
+    <a href="index.html">Back to APEIRON</a>
+  </footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const data = {
+      mission: {
+        education: { label: "Education / teaching lab", copy: "A clear, repeatable platform for teaching sensing, control and robotics fundamentals." },
+        mapping: { label: "Indoor mapping research", copy: "A research-oriented configuration for controlled indoor mapping experiments." },
+        automation: { label: "Controlled automation study", copy: "A low-speed base for testing repeatable tasks in a controlled environment." }
+      },
+      base: {
+        wheels: { label: "Wheeled rover", mass: 4.8, payload: 2.0, runtime: 4.5, terrain: "Indoor / paved" },
+        tracks: { label: "Tracked rover", mass: 6.2, payload: 2.5, runtime: 3.2, terrain: "Mixed indoor terrain" }
+      },
+      sensor: {
+        lidar: { label: "2D LiDAR concept", interface: "UART / USB", purpose: "range sensing and mapping" },
+        stereo: { label: "Stereo camera concept", interface: "USB-C", purpose: "visual perception and depth" },
+        imu: { label: "IMU + wheel odometry", interface: "I2C / encoder", purpose: "motion and state estimation" }
+      },
+      compute: {
+        edge: { label: "Edge compute node", interface: "ROS 2", purpose: "on-platform processing" },
+        micro: { label: "Microcontroller control node", interface: "serial / CAN", purpose: "low-level control" }
+      },
+      power: {
+        standard: { label: "Standard battery module", runtime: 1.0, mass: 0.0 },
+        extended: { label: "Extended battery module", runtime: 1.35, mass: 0.8 }
+      }
+    };
+
+    function render() {
+      const mission = data.mission[$("mission").value];
+      const base = data.base[$("base").value];
+      const sensor = data.sensor[$("sensor").value];
+      const compute = data.compute[$("compute").value];
+      const power = data.power[$("power").value];
+      const runtime = (base.runtime * power.runtime).toFixed(1);
+      const mass = (base.mass + power.mass).toFixed(1);
+
+      ["wheels", "tracks"].forEach((id) => { $(id).style.display = $("base").value === id ? "" : "none"; });
+      ["lidar", "stereo", "imu"].forEach((id) => { $(id).style.display = $("sensor").value === id ? "" : "none"; });
+
+      $("mass").textContent = mass + " kg";
+      $("runtime").textContent = runtime + " h";
+      $("payload").textContent = base.payload.toFixed(1) + " kg";
+      $("interface").textContent = compute.interface;
+      $("summary-title").textContent = mission.label + " / " + base.label;
+      $("summary-copy").textContent = sensor.label + " with " + compute.label + ". Designed for " + sensor.purpose + " on " + base.terrain.toLowerCase() + ".";
+    }
+
+    function config() {
+      return {
+        product: "APEIRON ONE",
+        version: "concept-mvp-0.1",
+        mission: data.mission[$("mission").value].label,
+        mobility: data.base[$("base").value].label,
+        sensor: data.sensor[$("sensor").value].label,
+        compute: data.compute[$("compute").value].label,
+        power: data.power[$("power").value].label,
+        estimated: {
+          mass_kg: Number($("mass").textContent.replace(" kg", "")),
+          runtime_hours: Number($("runtime").textContent.replace(" h", "")),
+          payload_kg: Number($("payload").textContent.replace(" kg", "")),
+          software_interface: $("interface").textContent
+        },
+        status: "concept only — not engineering validation or a commercial offer"
+      };
+    }
+
+    document.querySelectorAll("select").forEach((element) => element.addEventListener("change", render));
+
+    $("export").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(config(), null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "apeiron-one-concept.json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    $("copy").addEventListener("click", async () => {
+      const value = $("summary-title").textContent + "\n" + $("summary-copy").textContent + "\nEstimated runtime: " + $("runtime").textContent + " | Payload: " + $("payload").textContent;
+      try {
+        await navigator.clipboard.writeText(value);
+        $("copy").textContent = "Copied";
+        setTimeout(() => { $("copy").textContent = "Copy summary"; }, 1400);
+      } catch {
+        $("copy").textContent = "Copy unavailable";
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
