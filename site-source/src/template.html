@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APEIRON, robots for the work that never ends</title>
+<meta name="claude:search" content="Website of APEIRON, an early-stage robotics startup designing robots that look after infrastructure, for energy, roads and tunnels, industry and ports. One 3D robot drives through four bright worlds, finds a hot solar cell and a crack, changes its tool and comes apart. Mission, sourced facts, progress and contact. English and Greek.">
+<meta name="description" content="APEIRON is building robots that look after energy, roads, industry and ports.">
+<meta property="og:title" content="APEIRON, robots for the work that never ends">
+<meta property="og:description" content="Robots that look after energy, roads, industry and ports.">
+<meta name="theme-color" content="#9edcff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc21a'/%3E%3Cpath d='M4 26 16 5l12 21h-6.500L16 16l-5.500 10z' fill='%231a2fd6'/%3E%3C/svg%3E">
+<style>
+/*FONTS*/
+:root{--sun:#ffc21a;--blue:#1a2fd6;--ink:#0b0e24;--white:#fff;--pad:clamp(20px,4.4vw,72px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font:450 18px/1.5 Commissioner,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:800;letter-spacing:-.045em;line-height:.92;text-wrap:balance}
+h1{font-size:clamp(50px,9.6vw,172px)}
+h2{font-size:clamp(42px,7.2vw,128px)}
+:lang(el) h1{font-size:clamp(44px,8.4vw,150px);line-height:.98}:lang(el) h2{line-height:1;font-size:clamp(38px,6.3vw,112px)}
+h3{font-size:clamp(24px,2.3vw,36px);line-height:1.1;letter-spacing:-.025em;font-weight:750}
+p{max-width:56ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.blue :focus-visible,.ink :focus-visible{outline-color:var(--sun)}
+.skip{position:absolute;left:-999px;z-index:20;background:var(--ink);color:#fff;padding:12px 18px}.skip:focus{left:12px;top:12px}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:12px 28px;border:0;background:var(--blue);color:#fff;font-weight:700;font-size:19px;text-decoration:none;line-height:1.2;border-radius:999px}
+.btn:hover{background:var(--ink)}
+.ink .btn{background:var(--sun);color:var(--ink)}.ink .btn:hover{background:#fff}
+
+.top{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:26px;padding:14px var(--pad);transition:background .2s}
+.top.solid{background:var(--sun)}
+.brand{font-weight:850;font-size:27px;letter-spacing:-.05em;text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:26px;font-size:17px;font-weight:600}.top nav a{text-decoration:none;padding:10px 0}.top nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.lang{background:none;border:2px solid var(--ink);border-radius:999px;min-width:50px;min-height:44px;font-size:15px;font-weight:700}.lang:hover{background:var(--ink);color:#fff}
+
+.stage{position:relative;background:#9edcff}
+.steps,.top{color:var(--ink)}
+[data-w=tunnel] .steps,.top[data-w=tunnel]:not(.solid){color:#fff}
+.top[data-w=tunnel]:not(.solid) .lang{border-color:#fff}
+[data-w=tunnel] .btn{background:var(--sun);color:var(--ink)}[data-w=tunnel] :focus-visible{outline-color:var(--sun)}
+.view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.view canvas,.view img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.view img{object-fit:cover;object-position:60% 100%;display:none}
+.nogl .view img,html:not(.js) .view img{display:block}.nogl .view canvas,.nogl .pause{display:none}
+.pause{position:absolute;right:var(--pad);bottom:22px;z-index:3;min-height:44px;padding:6px 18px;border-radius:999px;border:0;background:#fff;font-weight:650;font-size:15px}.pause:hover{background:var(--ink);color:#fff}
+.steps{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;padding:0 var(--pad);pointer-events:none}
+.steps a{pointer-events:auto}
+.steps>*{transition:opacity .35s;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;transition:opacity .35s,visibility .35s}
+.js .steps>:not(.on){opacity:0;visibility:hidden}
+.hero{padding:clamp(84px,12vh,130px) 0 34px}
+.hero h1{max-width:9.4em}
+.hero div{margin-top:clamp(18px,2.6vw,38px);display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.hero p{font-size:clamp(19px,1.7vw,27px);line-height:1.32;font-weight:600;max-width:25ch}
+.job{padding-top:clamp(84px,12vh,130px);gap:clamp(14px,1.8vw,26px)}
+.job h2{font-size:clamp(42px,7vw,124px)!important;max-width:9em}
+.job p{font-size:clamp(18px,1.55vw,25px);line-height:1.36;font-weight:600;max-width:29ch}
+
+.band{padding:clamp(84px,11vw,190px) var(--pad)}
+.blue{background:var(--blue);color:#fff}.ink{background:var(--ink);color:#fff}.sun{background:var(--sun)}
+.mission p{font-size:clamp(27px,3.7vw,66px);line-height:1.14;letter-spacing:-.03em;font-weight:700;max-width:23em}
+.mission p+p{margin-top:.75em}
+
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(44px,6vw,100px) clamp(28px,5vw,90px);margin-top:clamp(48px,6vw,100px)}
+.facts dt{font-size:clamp(76px,12.4vw,224px);font-weight:850;letter-spacing:-.065em;line-height:.82;color:var(--blue)}
+.facts dt small{font-size:.36em;letter-spacing:-.03em;margin-left:.12em}
+.facts dd{margin-top:24px;font-size:20px;max-width:34ch}
+.facts dd a{display:inline-block;margin-top:8px;font-size:16px}
+
+
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,110px)}
+.now h2{font-size:clamp(38px,5vw,88px)!important}
+.now div>p{margin-top:24px;font-size:20px}
+.now li{padding:22px 0;border-top:2px solid var(--ink)}.now li p{margin-top:8px}
+
+.end p{font-size:clamp(19px,1.7vw,26px);line-height:1.4;margin:28px 0 36px;max-width:36ch}
+.end small{display:block;margin-top:22px;font-size:16px;color:#c5caec;max-width:46ch}
+footer{display:flex;flex-wrap:wrap;gap:10px 30px;padding:26px var(--pad);background:var(--ink);color:#fff;border-top:1px solid #ffffff40;font-size:16px}
+footer span{margin-right:auto}footer a:focus-visible{outline-color:var(--sun)}
+
+@media(max-width:860px){
+ .top{gap:14px;padding:9px var(--pad)}.top nav a:not(.keep){display:none}.brand{font-size:24px}
+ .hero{padding-top:78px}.hero div{gap:18px}
+ .hero p{max-width:23ch;font-size:19px}.btn{min-height:50px;padding:10px 22px;font-size:17px}
+ .job{padding-top:78px;gap:12px}.job p{max-width:32ch}
+ .facts,.now{grid-template-columns:minmax(0,1fr)}
+ .pause{bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
+<header class="top" id="top" data-w="port">
+  <a class="brand" href="#main">apeiron</a>
+  <nav aria-label="Main"><a href="#work" data-i="nav1">What we do</a><a href="#mission" data-i="nav2">Mission</a><a href="#today" data-i="nav3">Where we are</a><a href="#talk" class="keep" data-i="nav4">Talk to us</a></nav>
+  <button class="lang" id="lang" type="button" lang="el" aria-label="Ελληνικά">ΕΛ</button>
+</header>
+<main id="main">
+<div class="stage" id="stage" data-w="port">
+  <div class="view"><img src="/*POSTER*/" alt=""><canvas id="gl" role="img" aria-label="3D animation of a concept robot travelling through a solar park, a tunnel, a warehouse and a port"></canvas><button class="pause" id="pause" type="button">Pause</button></div>
+  <div class="steps">
+    <div class="hero on" data-shot="hero"><h1 data-i="h1">For the work that never ends</h1><div><p data-i="sub">We are building robots that look after what the world runs on: ports, roads, industry, energy.</p><a class="btn" href="#talk" data-i="cta">Talk to us</a></div></div>
+    <div class="job" id="work" data-shot="industry"><h2 data-i="j3h">Take the night shift</h2><p data-i="j3">Readings, checks and fetching in plants and warehouses, in the hours nobody wants.</p></div>
+    <div class="job" data-shot="tunnel"><h2 data-i="j2h">Catch the crack early</h2><p data-i="j2">Tunnels and roads, checked the same way every time, so small damage gets seen while it is still small.</p></div>
+    <div class="job" data-shot="port"><h2 data-i="j4h">Walk the whole port</h2><p data-i="j4">Quays, stacks and dry docks. Long distances, salt in the air and always something to inspect.</p></div>
+    <div class="job" data-shot="energy"><h2 data-i="j1h">Keep the power on</h2><p data-i="j1">Rounds through solar parks and substations, looking for the part that runs hot before it fails.</p></div>
+    <div class="job" data-shot="open"><h2 data-i="j5h">One robot, many tools</h2><p data-i="j5">A camera, an arm or a scanner bolts onto the same plate. When a part breaks, it comes off with ordinary tools.</p></div>
+  </div>
+</div>
+
+<section class="band blue mission" id="mission">
+  <p data-i="m1">The world builds fast. It looks after what it built slowly, by hand, and often too late.</p>
+  <p data-i="m2">We want machines that take the round nobody finishes: check, clear, repair, repeat.</p>
+</section>
+
+<section class="band" id="why">
+  <h2 data-i="wh">Everyone cuts the ribbon. Few come back.</h2>
+  <dl class="facts">
+    <div><dt>23%</dt><dd><span data-i="w1">of treated water in the EU is lost on its way to the tap.</span> <a href="https://environment.ec.europa.eu/topics/water/water-wise-eu/poorly-managed-water_en" data-i="s1">European Commission</a></dd></div>
+    <div><dt data-i="f2">1950s</dt><dd><span data-i="w2">was when many of Europe's bridges went up. They have now reached the end of their design life.</span> <a href="https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/keeping-european-bridges-safe-2019-04-05_en" data-i="s2">Joint Research Centre, European Commission</a></dd></div>
+  </dl>
+</section>
+
+<section class="band sun now" id="today">
+  <div><h2 data-i="th">Where we are today</h2><p data-i="t0">At the very beginning. No robot has been built yet, and what you see on this page is a concept. We will not start everywhere at once: we will pick one job, in one place, and do it well.</p></div>
+  <ul>
+    <li><h3 data-i="t1h">Drafted</h3><p><span data-i="t1">The power and safety design, and the controller software that stops the robot when something goes wrong.</span> <a href="https://github.com/panagiotagrosdouli/APEIRON" data-i="t1a">See the work on GitHub</a></p></li>
+    <li><h3 data-i="t2h">Next</h3><p data-i="t2">Sitting down with the people who keep these places running, to choose the first job with them.</p></li>
+    <li><h3 data-i="t3h">Then</h3><p data-i="t3">A first prototype, driven by hand at low speed, tested on one real site.</p></li>
+  </ul>
+</section>
+
+<section class="band ink end" id="talk">
+  <h2 data-i="eh">What keeps breaking where you work?</h2>
+  <p data-i="e1">Tell us about it. We are also looking for engineers who want to start something from zero, and for early partners.</p>
+  <a class="btn" href="https://github.com/panagiotagrosdouli/APEIRON/issues/new?title=Hello%20APEIRON" data-i="ecta">Write to us on GitHub</a>
+  <small data-i="en">GitHub messages are public and need an account. Please leave out anything confidential.</small>
+</section>
+</main>
+<footer><span data-i="foot">APEIRON, a robotics startup in the making</span><a href="https://github.com/panagiotagrosdouli/APEIRON">GitHub</a><a href="#main" data-i="up">Back to top</a></footer>
+<script>/*APP*/</script>
+</body>
+</html>

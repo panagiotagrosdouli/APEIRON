@@ -1,0 +1,13 @@
+import { build } from 'esbuild';
+import fs from 'fs';
+const f = 'node_modules/@fontsource-variable/commissioner/files/commissioner-';
+const b = (s) => fs.readFileSync(f + s + '-wght-normal.woff2').toString('base64');
+const css = fs.readFileSync('node_modules/@fontsource-variable/commissioner/index.css', 'utf8');
+const range = (s) => css.match(new RegExp(`commissioner-${s}-wght-normal[\\s\\S]*?unicode-range:\\s*([^;]+);`))[1];
+const fonts = ['latin', 'greek'].map(s => `@font-face{font-family:Commissioner;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,${b(s)}) format("woff2");unicode-range:${range(s)}}`).join('\n');
+const r = await build({ entryPoints: ['src/app.js'], bundle: true, minify: true, format: 'iife', target: 'es2020', write: false, legalComments: 'none' });
+const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
+const poster = fs.existsSync('src/poster.webp') ? 'data:image/webp;base64,' + fs.readFileSync('src/poster.webp').toString('base64') : 'data:,';
+let h = fs.readFileSync('src/template.html', 'utf8');
+h = h.replace('/*FONTS*/', () => fonts).replace('/*POSTER*/', () => poster).replace('/*APP*/', () => '/* three.js, MIT License, (c) three.js authors */\n' + js);
+fs.mkdirSync('dist', { recursive: true }); fs.writeFileSync('dist/index.html', h); console.log((h.length / 1024 | 0) + ' KB');
