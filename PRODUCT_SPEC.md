@@ -1,72 +1,79 @@
-# APEIRON ONE — Product Definition v0.1
+# APEIRON ONE: Product definition v0.2
 
-## Product thesis
+Updated 31 December 2026. Replaces v0.1.
 
-APEIRON ONE is a modular, low-speed mobile robotics development platform for university laboratories, technical education and controlled robotics prototyping.
+## In one sentence
 
-The first product is not an autonomous robot. It is a documented and testable base that lets a team teach, measure and prototype without rebuilding the mechanical and software foundation for every experiment.
+APEIRON ONE is a low-speed wheeled robot that follows an indoor inspection round, records the same points each time and produces one short report.
 
-## First engineering target
+## Who it is for
 
-The first physical prototype should be a wheeled rover with:
+The person responsible for the rounds in a small or mid-size warehouse or light-industry site.
 
-- low-voltage drive system;
-- mechanically replaceable sensor mount;
-- manual control;
-- emergency stop;
-- battery and current monitoring;
-- documented software interface;
-- repeatable indoor test procedure.
+## What the first version is and is not
 
-Tracked mobility, autonomous navigation and outdoor operation remain later variants.
+| Version | Who drives | Where | Status |
+| --- | --- | --- | --- |
+| **A. Driving base** | A person, by hand | Closed test area | Not built |
+| **B. Attended trial** | A person, by hand, walking beside it | One customer site, agreed hours | Needs A to pass |
+| **C. Assisted round** | The robot follows a route, a person supervises | One customer site | Needs B and a safety assessment |
+| **D. Unattended round** | The robot | Customer sites | Far later. Needs a compliance assessment |
 
-## MVP acceptance criteria
+The website shows the direction of the company, including night rounds, tracks and an arm. None of these is part of version A or B.
 
-A prototype is ready for a controlled pilot only when the team can demonstrate:
+## Version A: requirements
 
-1. manual forward, reverse and stop control;
-2. emergency stop that removes drive power;
-3. stable operation at a defined low speed;
-4. sensor module replacement without changing the chassis;
-5. repeatable battery/runtime measurement;
-6. basic telemetry for battery, motor state and faults;
-7. a written test log with known limitations.
+- two driven wheels with encoders and one passive caster;
+- 12 V-class protected battery;
+- emergency stop that removes motor power;
+- low-level controller that stops the robot when the command link is lost;
+- battery, current and fault monitoring;
+- top plate with a regular hole pattern, so a sensor mounts without drilling;
+- manual control with a stop that is always reachable;
+- a log of every run.
 
-## Software boundary
+Details are in `HARDWARE_ARCHITECTURE.md` and `BOM_v0.1.md`.
 
-The initial software should provide:
+## Version B: added for the trial
 
-- a simple manual-control interface;
-- a hardware abstraction layer for drive and sensors;
-- a telemetry stream;
-- configuration export;
-- a simulation or mock-data mode where practical.
+- a mast with a camera or one other sensor, chosen for the first job;
+- a list of named inspection points;
+- a record for each point: time, reading or image, operator note;
+- a one-page report after each round.
 
-Autonomous navigation is explicitly out of scope until the mechanical, electrical and safety tests pass.
+## Ready for a trial when
 
-## Preliminary product modules
+1. forward, reverse, turn and stop work under manual control;
+2. the emergency stop removes motor power every time, under load;
+3. loss of the command link stops the robot every time;
+4. speed never exceeds the limit set for the trial;
+5. the sensor can be changed without touching the chassis;
+6. runtime has been measured in repeated runs;
+7. temperatures of driver, motors and wiring are within their documented limits;
+8. a hazard analysis for the actual site has been written and reviewed;
+9. the test log lists known limitations.
 
-| Module | First version | Purpose |
-| --- | --- | --- |
-| Mobility | Wheeled rover | Controlled indoor movement |
-| Sensor | IMU + wheel odometry | State and motion estimation |
-| Optional sensor | 2D LiDAR or stereo camera | Research extension |
-| Compute | Microcontroller control node | Deterministic low-level control |
-| Optional compute | Edge compute node | Higher-level experiments |
-| Power | Standard battery module | Initial prototype |
+Mass, speed, runtime and payload stay blank until they are measured.
 
-Values shown in the Studio are concept estimates. They must be replaced with measured values after component selection and testing.
+## What the trial must tell us
 
-## First pilot
+- Does the round take less staff time, counting set-up and charging?
+- Did the report show something the usual round missed?
+- Did someone act on it?
+- What got in the way: doors, ramps, thresholds, pallets, people, Wi-Fi?
+- Will the site pay for a second month?
 
-The first pilot should be with one university lab or technical education team. The pilot objective is evidence:
+## Out of scope for now
 
-- can a new user assemble and configure the platform;
-- can they run the manual-control and telemetry workflow;
-- can they design a small experiment without founder intervention;
-- which modules do they actually request;
-- would they pay for a kit, support or both.
+Unattended operation, outdoor use, stairs, lifts, hazardous (ATEX) areas, freezers, moving goods, the arm and tracks.
 
-## Safety and claims
+## Images and people
 
-APEIRON ONE must not be presented as production-ready, autonomous or safety-certified until the relevant testing and compliance assessment are complete. No user-facing claim should exceed the evidence in the test log.
+- Point the camera at equipment, not at workstations.
+- Keep only the images that belong to an inspection point.
+- Tell staff before the trial what is recorded, why and for how long.
+- Do not use the robot to monitor staff.
+
+## Claims
+
+Do not describe APEIRON ONE as autonomous, certified or ready for production until testing and a compliance assessment support it.

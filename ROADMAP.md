@@ -1,32 +1,61 @@
-# APEIRON Operating Roadmap
+# APEIRON: Roadmap
 
-## P0 — Foundation
-- [x] Initial website source committed
-- [x] Concept Studio source committed
-- [x] Initial business strategy committed
-- [ ] Verify website in desktop and mobile browsers
-- [ ] Deploy public preview
-- [ ] Verify brand and domain availability
-- [ ] Add accessibility, privacy and security checks
+Updated 31 December 2026. A box is ticked only when there is evidence in the repository.
 
-## P1 — Customer discovery
-- [ ] Interview 15 lab managers, educators and developers
-- [ ] Compare alternatives and procurement constraints
-- [ ] Document three potential pilot opportunities
-- [ ] Validate willingness to pay before setting prices
+## 0. Foundation
 
-## P2 — APEIRON ONE
-- [ ] Requirements and hazard analysis
-- [ ] Supplier quotations and BOM
-- [ ] Simulation and low-speed controlled prototype
-- [ ] Test emergency stop, power limits and mechanical integrity
-- [ ] Document test results and limitations
+- [x] Public website with the company mission, in English and Greek
+- [x] Automated checks: accessibility rules, browser widths from 320 to 1920 px
+- [x] Hardware architecture and parts requirements, first draft
+- [x] First market: indoor rounds in warehouses and light industry (hypothesis)
+- [ ] Website tested on real phones
+- [ ] Private contact address on the website
+- [ ] Name checked in EUIPO, TMview and GEMI, and decided
+- [ ] Licence chosen for this repository
+- [ ] Controller software merged from `product/software-mvp`, keeping the new website
 
-## P3 — Commercial readiness
-- [ ] Founder-approved budget and legal structure
-- [ ] Applicable compliance assessment
-- [ ] Pilot contracts and support plan
-- [ ] Unit economics and cash-flow model
+## 1. Find the first job
+
+- [ ] List of 30 sites
+- [ ] 15 interviews
+- [ ] Cost of today's rounds from at least 5 sites
+- [ ] One job and one type of site chosen
+- [ ] 3 sites willing to host an attended trial
+
+**Gate:** no parts are bought before this section is complete.
+
+## 2. Driving base (version A)
+
+- [ ] Power budget and part numbers, with quotes
+- [ ] Founder approval of the budget
+- [ ] Hazard analysis
+- [ ] Bench test with the wheels off the ground
+- [ ] Emergency stop and link-loss tests, repeated under load
+- [ ] Measured mass, speed, runtime and temperatures
+- [ ] Test log published
+
+**Gate:** no customer site before the emergency stop and link-loss tests pass every time.
+
+## 3. Attended trial (version B)
+
+- [ ] Sensor for the chosen job
+- [ ] Inspection points, records and one-page report
+- [ ] Site hazard analysis, staff notice, insurance and written agreement
+- [ ] Trial at one site with a person beside the robot
+- [ ] Results written up, including what failed
+
+**Gate:** continue only if the site would pay for a second month.
+
+## 4. Company and product
+
+- [ ] Legal form and accountant
+- [ ] Assessment under Regulation (EU) 2023/1230 and other rules that apply
+- [ ] Supervised route following (version C)
+- [ ] Cost per site, price and cash-flow model
+- [ ] First paid agreement
 
 ## Decision rules
-Founder approval required for spending, contracts, account changes and legal commitments. No unverified product claims. No production deployment of robot control without safety validation. Progress requires evidence, not estimated completion percentages.
+
+- The founder approves spending, contracts, account changes and legal commitments.
+- Progress is evidence, not a percentage.
+- Tunnels, ports and energy sites wait until one indoor customer pays.
